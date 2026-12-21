@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+<header>
+  <div class="logo">{{ title }}</div>
+  <nav>
+    <a href="#" onclick="showView('home')">Басты бет</a>
+    <a href="#" onclick="showView('catalog')">Каталог</a>
+    <a href="#" onclick="showView('cart')">Себет</a>
+    <a href="#" onclick="showView('orders')">Жеке кабинет</a>
+    <a href="#" id="nav-admin" class="hidden" onclick="showView('admin')">Әкімші</a>
+    <a href="#" id="nav-login" onclick="showView('login')">Кіру</a>
+    <a href="#" id="nav-register" onclick="showView('register')">Тіркелу</a>
+    <a href="#" id="nav-logout" class="hidden" onclick="logout()">Шығу</a>
+  </nav>
+</header>
+
+<main>
+  <section id="view-home" class="view">
+    <h1>Саяхатыңызды біз бірге жоспарлаймыз</h1>
+    <p>Қазақстан мен шетелдегі туристік бағыттарды таңдап, турды онлайн тапсырыс беріңіз.</p>
+    <button onclick="showView('catalog')">Каталогты ашу</button>
+  </section>
+
+  <section id="view-catalog" class="view hidden">
+    <h2>Туристік бағыттар каталогы</h2>
+    <div class="filters">
+      <input id="f-search" placeholder="Тур атауы бойынша іздеу">
+      <select id="f-direction">
+        <option value="">Барлық бағыт</option>
+        <option value="kz">Қазақстан</option>
+        <option value="abroad">Шетел</option>
+      </select>
+      <input id="f-min" type="number" placeholder="Бағасы (бастап)">
+      <input id="f-max" type="number" placeholder="Бағасы (дейін)">
+      <button onclick="searchTours()">Іздеу</button>
+    </div>
+    <div id="tour-list" class="grid"></div>
+    <div class="pager">
+      <button id="prev-btn" onclick="changePage(-1)">Алдыңғы</button>
+      <span id="page-no">1</span>
+      <button id="next-btn" onclick="changePage(1)">Келесі</button>
+    </div>
+    <div id="tour-detail"></div>
+  </section>
+
+  <section id="view-login" class="view hidden">
+    <h2>Жүйеге кіру</h2>
+    <input id="login-email" placeholder="Email">
+    <input id="login-password" type="password" placeholder="Құпиясөз">
+    <button onclick="login()">Кіру</button>
+    <p id="login-msg" class="msg"></p>
+  </section>
+
+  <section id="view-register" class="view hidden">
+    <h2>Тіркелу</h2>
+    <input id="reg-name" placeholder="Аты-жөні">
+    <input id="reg-email" placeholder="Email">
+    <input id="reg-password" type="password" placeholder="Құпиясөз (6-32 таңба)">
+    <button onclick="registerUser()">Тіркелу</button>
+    <p id="reg-msg" class="msg"></p>
+  </section>
+
+  <section id="view-cart" class="view hidden">
+    <h2>Себет</h2>
+    <div id="cart-list"></div>
+    <p>Жалпы сома: <b id="cart-total">0</b> ₸</p>
+    <button onclick="makeOrder()">Тапсырысты рәсімдеу</button>
+    <p id="cart-msg" class="msg"></p>
+  </section>
+
+  <section id="view-orders" class="view hidden">
+    <h2>Жеке кабинет</h2>
+    <p id="user-info"></p>
+    <h3>Тапсырыстар тарихы</h3>
+    <div id="order-list"></div>
+  </section>
+
+  <section id="view-admin" class="view hidden">
+    <h2>Әкімші панелі</h2>
+    <input id="a-id" type="hidden">
+    <input id="a-title" placeholder="Атауы">
+    <input id="a-description" placeholder="Сипаттамасы">
+    <input id="a-price" type="number" placeholder="Бағасы">
+    <input id="a-country" placeholder="Ел">
+    <select id="a-direction">
+      <option value="kz">Қазақстан</option>
+      <option value="abroad">Шетел</option>
+    </select>
+    <input id="a-days" type="number" placeholder="Күн саны">
+    <input id="a-image" placeholder="Сурет сілтемесі (міндетті емес)">
+    <button onclick="saveTour()">Сақтау</button>
+    <p id="admin-msg" class="msg"></p>
+    <div id="admin-list"></div>
+  </section>
+</main>
+
+<script src="{{ url_for('static', path='app.js') }}"></script>
+</body>
+</html>
